@@ -1,0 +1,15 @@
+# Trích log UART (1500000 baud, adapter CP2102 nên có rớt ký tự)
+# Box: Magicsee N5 NOVA, firmware Android gốc bị hỏng U-Boot
+# Chuỗi này lặp vô hạn; không có dòng "Starting kernel".
+
+Relocate offset = 000000276b48
+"Synchronous Abort" handler, = 00000000fcc04000
+ESR_EL2    =   0 Exception with a
+ESR_EL2 26] == 00Ereason
+Resetting CPU ...
+Relocate offset = 000000276b48
+ESR_EL2    = =000000, Exception w
+Resetting CPU ...
+Relocate offset = 000000276b48
+ESR_EL2eption with an unknown rea
+Resetting CPU ...
