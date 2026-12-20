@@ -6,8 +6,8 @@ Quy trình đã chạy thành công ngày 2026-12-19 (giờ VN). Không cần th
 
 | File | Nguồn | Ghi chú |
 |---|---|---|
-| `DriverAssitant_v5.14.zip` | `https://dl.radxa.com/tools/windows/` | Driver USB Rockchip. Chạy `DriverInstall.exe` bằng **Run as administrator** → Install Driver (nếu có driver cũ: Uninstall trước). |
-| `RKDevTool_Release_v2.96_zh.zip` | `https://dl.radxa.com/tools/windows/` | Công cụ nạp. Giao diện tiếng Trung → xem 3.2. |
+| `DriverAssitant_v5.14.zip` | [`tools/windows/`](../tools/windows) (gốc: `https://dl.radxa.com/tools/windows/`) | Driver USB Rockchip. Chạy `DriverInstall.exe` bằng **Run as administrator** → Install Driver (nếu có driver cũ: Uninstall trước). |
+| `RKDevTool_Release_v2.96_zh.zip` | [`tools/windows/`](../tools/windows) (gốc: `https://dl.radxa.com/tools/windows/`) | Công cụ nạp. Giao diện tiếng Trung → xem 3.2. |
 | `rk3318_loader_ddr1.16.bin` | thư mục [`loader/`](../loader) của repo này | **Loader đã chạy được.** |
 | Image Armbian `rk3318-box` | [github.com/armbian/community/releases](https://github.com/armbian/community/releases) | Đã dùng: `Armbian_community_26.11.0-trunk.137_Rk3318-box_trixie_current_6.18.64_minimal.img.xz` (~369 MB → giải nén 1808 MiB). |
 

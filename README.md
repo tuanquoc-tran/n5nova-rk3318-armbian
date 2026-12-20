@@ -37,6 +37,7 @@ loader/
   bin/                        ← các thành phần để đóng gói lại loader
   rkboot/RK3318.ini           ← cấu hình boot_merger
 tools/
+  windows/                    ← DriverAssistant + RKDevTool (đã dùng) + script tải lại
   extract_ddr_from_armbian.py ← tách DDR blob từ image Armbian
   build_loader.sh             ← đóng gói loader bằng boot_merger
 images/                       ← ảnh board có chú thích
