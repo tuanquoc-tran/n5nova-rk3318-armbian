@@ -1,0 +1,12 @@
+[Unit]
+Description=FD655 front-panel clock (userspace, GPIO chardev)
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/fd655-clock -c /etc/fd655-clock.conf
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,13 +1,14 @@
 # Box "Z8 Pro" Allwinner H618 — Armbian trên chip đã bật Secure Boot
 
 Trạng thái: ✅ Armbian 26.11 Trixie minimal, kernel `6.18.70-current-sunxi64`, **chạy từ eMMC**, RAM 4 GB,
-Ethernet + WiFi SV6256P (25/12/2026).
+Ethernet + WiFi SV6256P, **màn hình LED trước hiện đồng hồ + biểu tượng LAN/WiFi/USB** (25/12/2026).
 
 | | |
 |---|---|
 | SoC / RAM / PMIC | H618 (coi như H616) / DDR3 4 GB **1,5 V** / AXP1530 (= AXP313) |
 | eMMC | 29 GB — **không chạy được chế độ DDR** |
 | WiFi | SV6256P (`SSV6006C0`) — driver [cdhigh/armbian_sv6256p](https://github.com/cdhigh/armbian_sv6256p) |
+| Màn hình trước | FD6551B, CLK = PH6 (230), DAT = PH7 (231), **không trả ACK** |
 | Secure Boot | **đã đốt** (sau khi nạp firmware iATV Q10), ROTPK chưa đốt → chạy U-Boot **TOC0 tự ký** |
 | Image gốc | Armbian **Tanix TX6s AXP313** Trixie minimal |
 
@@ -27,6 +28,7 @@ dtb/sun50i-h616-tanix-tx6s-axp313-z8pro.dtb   dtb đã sửa (kernel 6.18.70)
 scripts/z8pro-fix-dtb, 99z8pro-dtb, install-z8pro-fix.sh   tự sửa dtb sau mỗi lần apt
 scripts/emmc_migrate.sh              chuyển hệ thống thẻ SD → eMMC
 scripts/armbianEnv.txt, 20-wifi.yaml.example
+frontpanel/fd655-clock (+ .c, .conf, .service)   đồng hồ màn hình LED trước
 ```
 
 ## 1. Cài vào thẻ SD (làm trên Raspberry Pi/Linux)
@@ -84,6 +86,28 @@ sudo poweroff                          # rut the SD, cap dien lai
 ```
 Kiểm tra: `lsblk` → `/` nằm trên `mmcblk2p1`; `free -h` ~3.8Gi; `dmesg | grep mmc2:` → `high speed MMC card` (không DDR).
 
+## 4. Màn hình LED trước (FD6551B)
+```bash
+cd ~/h618/frontpanel
+sudo timedatectl set-timezone Asia/Ho_Chi_Minh
+sudo install -m755 fd655-clock /usr/local/sbin/
+sudo install -m644 fd655-clock.conf /etc/
+sudo install -m644 fd655-clock.service /etc/systemd/system/
+sudo systemctl enable --now fd655-clock
+```
+Hiện `HH:MM` (dấu `:` nhấp nháy), biểu tượng đồng hồ luôn sáng; LAN / WiFi / USB sáng theo trạng thái thật.
+Giảm độ sáng: `ctrl = 0f` trong `/etc/fd655-clock.conf` rồi `sudo systemctl restart fd655-clock`.
+
+| Thông số đã đo | |
+|---|---|
+| Lệnh bật `0x48` | `0x01` sáng mạnh, `0x0f` vừa |
+| 4 ô số trái → phải | `0x66 0x68 0x6a 0x6c`, đoạn a..g = bit 0..6 |
+| Ô biểu tượng `0x6e` | bit0 LAN, bit1 WiFi, bit2 dừng, bit3 phát, bit4 `:`, bit5 đồng hồ, bit6 USB |
+
+Kernel sunxi64 không có driver `tm16xx` nên điều khiển từ userspace qua GPIO chardev (chạy được qua mọi lần nâng nhân).
+`fd655-clock` dựa trên [jphein/t95z-plus-h618-armbian](https://github.com/jphein/t95z-plus-h618-armbian) (MIT), đã thêm hỗ trợ FD6551.
+Build lại: `aarch64-linux-gnu-gcc -O2 -static -o fd655-clock fd655-clock.c` (hoặc `gcc` ngay trên box).
+
 ## Khôi phục nhanh
 | Triệu chứng | Làm gì |
 |---|---|
@@ -93,3 +117,4 @@ Kiểm tra: `lsblk` → `/` nằm trên `mmcblk2p1`; `free -h` ~3.8Gi; `dmesg | 
 | Reset ngẫu nhiên | nguồn yếu → adapter ≥ 2 A |
 | `free -h` chỉ ~1.9Gi | U-Boot cũ → ghi lại `uboot_toc0_600MHz_4GB.bin` |
 | Mất `wlan0` | `dkms status`; `sudo modprobe -r ssv6x5x; sudo modprobe ssv6x5x` |
+| Màn hình LED tắt | `systemctl status fd655-clock`; kiểm tra `/etc/fd655-clock.conf` (scl 230, sda 231, noack 1) |

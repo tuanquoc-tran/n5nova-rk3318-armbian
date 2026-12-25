@@ -47,7 +47,7 @@ logs/                         ← trích log UART lúc box lỗi
 ## Box thứ hai: "Z8 Pro" Allwinner H618 (Secure Boot)
 
 Ghi chép riêng ở thư mục [`h618/`](h618/README.md): Armbian trên chip H618 đã đốt cầu chì Secure Boot
-(U-Boot TOC0 tự ký), sửa device tree cho RAM 1,5 V và eMMC, WiFi SV6256P, chuyển sang eMMC,
+(U-Boot TOC0 tự ký), sửa device tree cho RAM 1,5 V và eMMC, WiFi SV6256P, màn hình LED trước (FD6551B), chuyển sang eMMC,
 và bảng khôi phục nhanh.
 
 ## Cảnh báo
