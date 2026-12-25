@@ -1,0 +1,15 @@
+#!/bin/sh
+# /usr/local/sbin/z8pro-fix-dtb
+# Sua dtb Tanix TX6s (axp313) cho box Z8 Pro H618:
+#  - VDD-DRAM (dcdc3) = 1.5 V (DDR3), dtb goc de 1.2 V -> treo/reset
+#  - eMMC khong dung DDR: xoa mmc-ddr-* va them compatible h5-emmc
+# Duoc goi tu dong sau moi lan apt/dpkg (xem 99z8pro-dtb)
+P="/soc/i2c@7081400/pmic@36/regulators/dcdc3"
+for D in $(find -L /boot -name sun50i-h616-tanix-tx6s-axp313.dtb 2>/dev/null | sort -u); do
+  fdtput -d $D /soc/mmc@4022000 mmc-ddr-3_3v 2>/dev/null
+  fdtput -d $D /soc/mmc@4022000 mmc-ddr-1_8v 2>/dev/null
+  fdtput -t s $D /soc/mmc@4022000 compatible allwinner,sun50i-h616-emmc allwinner,sun50i-a100-emmc allwinner,sun50i-h5-emmc
+  fdtput -t i $D $P regulator-min-microvolt 1500000
+  fdtput -t i $D $P regulator-max-microvolt 1500000
+  echo "z8pro-fix-dtb: da sua $D"
+done

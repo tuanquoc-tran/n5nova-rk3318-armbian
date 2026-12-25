@@ -1,0 +1,11 @@
+# /etc/netplan/20-wifi.yaml  (chmod 600) -- thay TEN_WIFI / MAT_KHAU
+network:
+  version: 2
+  renderer: networkd
+  wifis:
+    wlan0:
+      dhcp4: true
+      dhcp-identifier: mac
+      access-points:
+        "TEN_WIFI":
+          password: "MAT_KHAU"

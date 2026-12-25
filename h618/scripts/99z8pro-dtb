@@ -1,0 +1,1 @@
+DPkg::Post-Invoke { "/usr/local/sbin/z8pro-fix-dtb || true"; };
